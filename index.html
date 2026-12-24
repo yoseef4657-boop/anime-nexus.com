@@ -22,9 +22,9 @@
       <input id="searchInput" type="search" placeholder="ابحث عن شخصية..." />
     </label>
     <nav>
-      <a class="active" href="#hero">الرئيسية</a>
-      <a href="#characters">الشخصيات</a>
-      <a href="#gallery">السلسلة</a>
+      <a class="active" href="#hero" data-nav="home">الرئيسية</a>
+      <a href="#characters" data-nav="characters">الشخصيات</a>
+      <a href="#gallery" data-nav="gallery">السلسلة</a>
     </nav>
   </header>
 
@@ -61,18 +61,19 @@
 
   <section class="characters" id="characters" aria-label="شخصيات السلسلة">
     <div class="section-title"><span>الأبطال</span><b>شخصيات السلسلة</b></div>
-    <article class="character-card active" data-name="تانجيرو">
+    <button type="button" class="character-card active" data-name="تانجيرو" data-bg="./assets/scene-1.jpg">
       <span>01</span><strong>تانجيرو</strong><small>قريبًا</small>
-    </article>
-    <article class="character-card" data-name="نيزوكو">
+    </button>
+    <button type="button" class="character-card" data-name="نيزوكو" data-bg="./assets/scene-2.jpg">
       <span>02</span><strong>نيزوكو</strong><small>قريبًا</small>
-    </article>
-    <article class="character-card" data-name="زينيتسو">
+    </button>
+    <button type="button" class="character-card" data-name="زينيتسو" data-bg="./assets/scene-1.jpg">
       <span>03</span><strong>زينيتسو</strong><small>قريبًا</small>
-    </article>
+    </button>
   </section>
 
   <div class="scroll-note"><span>اسحب للفحص</span><i>↓</i></div>
+  <div id="gallery" class="gallery-anchor" aria-hidden="true"></div>
   <div id="loader"><span>ANIME NEXUS</span><div><i></i></div></div>
 
   <script type="importmap">

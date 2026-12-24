@@ -146,6 +146,46 @@ searchInput?.addEventListener("input",()=>{
     card.classList.toggle("hidden",Boolean(query)&&!card.dataset.name.includes(query));
   });
 });
+searchInput?.addEventListener("keydown",(event)=>{
+  if(event.key==="Enter"){
+    event.preventDefault();
+    const visible=[...document.querySelectorAll(".character-card:not(.hidden)")];
+    visible[0]?.click();
+  }
+});
+
+document.querySelectorAll(".character-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".character-card").forEach(item=>item.classList.remove("active"));
+    card.classList.add("active");
+    document.body.style.backgroundImage=`url("${card.dataset.bg}")`;
+    const names={تانجيرو:"تانجيرو كامادو",نيزوكو:"نيزوكو كامادو",زينيتسو:"زينيتسو أجوتسو"};
+    const title=document.querySelector(".hero-copy h1");
+    title.innerHTML=`${names[card.dataset.name]}<br /><em>قريبًا</em>`;
+  });
+});
+
+document.querySelectorAll("nav a").forEach(link=>{
+  link.addEventListener("click",(event)=>{
+    event.preventDefault();
+    document.querySelectorAll("nav a").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+    const target=document.querySelector(link.getAttribute("href"));
+    target?.scrollIntoView({behavior:"smooth",block:"nearest"});
+    if(link.dataset.nav==="characters"){
+      document.querySelector("#characters")?.animate(
+        [{transform:"translateX(-50%) translateY(25px)"},{transform:"translateX(-50%) translateY(0)"}],
+        {duration:450,easing:"ease-out"}
+      );
+    }
+  });
+});
+
+document.querySelector(".brand")?.addEventListener("click",(event)=>{
+  event.preventDefault();
+  document.querySelector("nav [data-nav='home']")?.click();
+  document.body.style.backgroundImage='url("./assets/scene-1.jpg")';
+});
 
 function resize(){
   renderer.setSize(innerWidth,innerHeight,false);
