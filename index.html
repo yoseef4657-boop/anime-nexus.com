@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07100d" />
+  <title>انمي نكسوس</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الرئيسية">
+      <span class="brand-mark">鬼</span>
+      <span class="brand-name">ANIME <b>NEXUS</b></span>
+    </a>
+    <label class="search" aria-label="البحث">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="ابحث عن شخصية..." />
+    </label>
+    <nav>
+      <a class="active" href="#hero">الرئيسية</a>
+      <a href="#characters">الشخصيات</a>
+      <a href="#gallery">السلسلة</a>
+    </nav>
+  </header>
+
+  <main id="hero">
+    <section class="hero-copy">
+      <p class="eyebrow"><span></span> حدث حصري</p>
+      <h1>قاتل الشياطين<br /><em>القصر اللانهائي</em></h1>
+      <p class="subtitle">شخصيات السلسلة تظهر قريبًا في عالم نهدية بطابع كحولي ومسحور.</p>
+      <div class="actions">
+        <button id="summonBtn" class="primary">استكشف القصر <b>↗</b></button>
+        <button id="soundBtn" class="icon-btn" aria-label="تشغيل الموسيقى"><span id="soundIcon">◉</span></button>
+      </div>
+    </section>
+
+    <div class="character-stage" aria-label="شخصية نهدية">
+      <div class="moon"></div>
+      <div class="cherry cherry-a"></div>
+      <div class="cherry cherry-b"></div>
+      <div class="face">
+        <div class="hair-back"></div>
+        <div class="neck"></div>
+        <div class="head">
+          <div class="bang bang-a"></div>
+          <div class="bang bang-b"></div>
+          <div class="bang bang-c"></div>
+          <div class="eye eye-l"></div>
+          <div class="eye eye-r"></div>
+          <div class="mark"></div>
+        </div>
+        <div class="haori"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="characters" id="characters" aria-label="شخصيات السلسلة">
+    <div class="section-title"><span>الأبطال</span><b>شخصيات السلسلة</b></div>
+    <article class="character-card active" data-name="تانجيرو">
+      <span>01</span><strong>تانجيرو</strong><small>قريبًا</small>
+    </article>
+    <article class="character-card" data-name="نيزوكو">
+      <span>02</span><strong>نيزوكو</strong><small>قريبًا</small>
+    </article>
+    <article class="character-card" data-name="زينيتسو">
+      <span>03</span><strong>زينيتسو</strong><small>قريبًا</small>
+    </article>
+  </section>
+
+  <div class="scroll-note"><span>اسحب للفحص</span><i>↓</i></div>
+  <div id="loader"><span>ANIME NEXUS</span><div><i></i></div></div>
+
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
